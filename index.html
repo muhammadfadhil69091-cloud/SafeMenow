@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeMe: Offline Rescue — Zero-Hardware Emergency Communication Network</title>
+  <meta name="description" content="SafeMe turns everyday smartphones into a self-healing offline emergency rescue network during earthquakes, floods, and blackouts—with zero internet and zero external hardware.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll-Responsive 3D Mesh Network Background -->
+  <canvas id="safeme-bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand-logo" aria-label="SafeMe: Offline Rescue Home">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 3L6 8.8V19.2C6 28.4 11.9 35.8 20 38C28.1 35.8 34 28.4 34 19.2V8.8L20 3Z" fill="#0F1B36"/>
+            <path d="M20 6.2L9 10.8V19.1C9 26.6 13.7 32.7 20 34.7C26.3 32.7 31 26.6 31 19.1V10.8L20 6.2Z" fill="#8B865C" fill-opacity="0.32" stroke="#D3BBA3" stroke-width="1.2"/>
+            <path d="M13.5 18.5C15.3 16.4 17.6 15.3 20 15.3C22.4 15.3 24.7 16.4 26.5 18.5" stroke="#F7F2EC" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16.2 21.8C17.2 20.6 18.6 20 20 20C21.4 20 22.8 20.6 23.8 21.8" stroke="#F7F2EC" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="25.5" r="2.6" fill="#D87355"/>
+          </svg>
+          <span>
+            SafeMe
+            <span class="brand-sub">Offline Rescue</span>
+          </span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#solutions">Solutions &amp; SDK</a>
+          <a href="#updates">Safety Updates</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary btn-sm header-cta-desktop" data-scroll-simulator>
+            Test Offline SOS
+          </button>
+          <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile Navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#solutions">Solutions &amp; SDK</a>
+        <a href="#updates">Safety Updates</a>
+        <a href="#sos-simulator" class="btn btn-primary btn-sm" style="margin-top: 6px;">Test Offline SOS</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">100% Software-Only • Zero External Hardware</span>
+            <h1 id="hero-heading">Stay Connected When Every Signal Dies.</h1>
+            <p class="hero-lead">
+              SafeMe turns ordinary smartphones into an offline emergency rescue network during earthquakes, floods, and blackouts—with zero internet and zero external hardware. Send GPS SOS alerts, relay signals peer-to-peer, and protect your entire community in one tap.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-scroll-simulator>
+                Test Offline SOS
+              </button>
+              <a href="#solutions" class="link-anchor">
+                Explore SafeMe SDK
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="hero-trust-strip" aria-label="Platform Highlights">
+              <div class="trust-pill">
+                <strong>&lt; 2 MB SDK</strong>
+                <span>Zero idle battery drain</span>
+              </div>
+              <div class="trust-pill">
+                <strong>QR + 3200 Hz</strong>
+                <span>Courier &amp; acoustic relay</span>
+              </div>
+              <div class="trust-pill">
+                <strong>Up to 15 People</strong>
+                <span>Collective victim check-in</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Mobile-Framed SafeMe Offline Rescue Simulator -->
+          <div id="sos-simulator" class="simulator-frame" role="region" aria-label="SafeMe Offline Rescue Simulator">
+            <div class="simulator-screen">
+              <div class="sim-topbar">
+                <div class="sim-title-group">
+                  <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M20 3L6 8.8V19.2C6 28.4 11.9 35.8 20 38C28.1 35.8 34 28.4 34 19.2V8.8L20 3Z" fill="#0F1B36"/>
+                    <circle cx="20" cy="23" r="4" fill="#D87355"/>
+                  </svg>
+                  <div>
+                    <strong style="font-size: 0.92rem; display: block; line-height: 1.1;">SafeMe SOS Simulator</strong>
+                    <span style="font-size: 0.72rem; color: var(--navy-soft);">Offline Courier Mode</span>
+                  </div>
+                </div>
+                <span class="sim-badge-offline">No Tower Needed</span>
+              </div>
+
+              <!-- 1. Collective Victim Count -->
+              <div class="sim-group">
+                <div class="sim-label">
+                  <span>1. Collective Victim Count</span>
+                  <span>1 Device Helps Many</span>
+                </div>
+                <div class="segmented-grid" role="group" aria-label="Select victim count">
+                  <button type="button" class="seg-btn" data-victim-count="1 Person" aria-pressed="true">1 Person</button>
+                  <button type="button" class="seg-btn" data-victim-count="2–5 People" aria-pressed="false">2–5 People</button>
+                  <button type="button" class="seg-btn" data-victim-count="6–15 People" aria-pressed="false">6–15 People</button>
+                </div>
+              </div>
+
+              <!-- 2. Browser GPS Coordinate Lock -->
+              <div class="sim-group">
+                <div class="sim-label">
+                  <span>2. Offline GNSS / GPS Anchor</span>
+                  <span>WGS84</span>
+                </div>
+                <div class="gps-panel">
+                  <div>
+                    <div id="sim-gps-coords" class="gps-coords">-5.1477, 119.4327</div>
+                    <div id="sim-gps-meta" class="gps-meta">Fallback (Makassar Demo)</div>
+                  </div>
+                  <button type="button" id="sim-gps-btn" class="btn btn-secondary btn-sm">Lock GPS</button>
+                </div>
+              </div>
+
+              <!-- 3. SOS Status Trigger -->
+              <div class="sim-group">
+                <div class="sim-label">
+                  <span>3. Trigger SOS Status</span>
+                  <span>Tap to Encode</span>
+                </div>
+                <div class="sos-status-grid" role="group" aria-label="Select SOS status">
+                  <button type="button" class="sos-trigger sos-trigger--evac" data-sos-status="Need Evacuation" data-status-code="EVAC" aria-pressed="true">
+                    <span>Need Evacuation</span>
+                  </button>
+                  <button type="button" class="sos-trigger sos-trigger--med" data-sos-status="Need Medicine/Water" data-status-code="MED" aria-pressed="false">
+                    <span>Need Medicine/Water</span>
+                  </button>
+                  <button type="button" class="sos-trigger sos-trigger--safe" data-sos-status="I Am Safe" data-status-code="SAFE" aria-pressed="false">
+                    <span>I Am Safe</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4. Live QR Courier Payload -->
+              <div class="sim-relay-card">
+                <div class="qr-wrap">
+                  <canvas id="sim-qr-canvas" width="104" height="104" aria-label="Scannable SOS QR code for offline courier relay"></canvas>
+                </div>
+                <div class="relay-info">
+                  <h4>Live SOS Courier QR</h4>
+                  <div id="sim-qr-payload" class="relay-payload">SM1|EVAC|1Person|-5.1477,119.4327</div>
+                  <p style="font-size: 0.74rem; margin-bottom: 0; color: var(--navy-soft);">
+                    Scan with any passing responder phone to relay offline toward signal.
+                  </p>
+                </div>
+              </div>
+
+              <!-- 5. Acoustic Whistle & Save to Queue -->
+              <div class="sim-bottom-actions">
+                <button type="button" id="sim-whistle-btn" class="whistle-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span id="sim-whistle-label">3200 Hz Whistle</span>
+                </button>
+                <button type="button" id="sim-dispatch-btn" class="btn btn-primary btn-sm">
+                  Save SOS Packet
+                </button>
+              </div>
+
+              <div id="sim-feedback" class="sim-feedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us & Features -->
+      <section id="how-it-works" class="section" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">How SafeMe Works</span>
+            <h2 id="how-heading">Resilience Built Into Phones People Already Carry</h2>
+            <p>
+              Traditional emergency networks stall on expensive rooftop boxes and dedicated radios. SafeMe replaces hardware logistics with a lightweight software layer.
+            </p>
+          </div>
+
+          <!-- About Us Bento Block -->
+          <div class="bento-about">
+            <article class="card">
+              <span class="tag tag-olive">About Us • Zero Rooftop Hardware</span>
+              <h3 style="margin-top: 14px; font-size: 1.5rem;">Software-Only Disaster Continuity for Citizens, Apps, and SAR Teams</h3>
+              <p>
+                SafeMe embeds a &lt; 2MB emergency module into everyday weather, news, and campus apps while equipping families with a free offline peer chat utility.
+              </p>
+              <p style="margin-bottom: 0;">
+                With zero-idle-drain triggers and QR plus 3200 Hz acoustic courier relaying, trapped residents pass verified SOS packets hand-to-hand until a carrier reaches connectivity.
+              </p>
+            </article>
+
+            <aside class="card-olive-frame" aria-label="Operational metrics">
+              <div class="card-olive-inner">
+                <h3 style="font-size: 1.18rem; margin-bottom: 6px;">Why Zero-Hardware Scales Faster</h3>
+                <p style="font-size: 0.92rem; margin-bottom: 0;">
+                  Deploy city-wide preparedness overnight via app updates instead of multi-year tower installations.
+                </p>
+                <div class="stat-row">
+                  <div class="stat-tile">
+                    <strong>0 Boxes</strong>
+                    <span>No rooftop antennas needed</span>
+                  </div>
+                  <div class="stat-tile">
+                    <strong>&lt; 2 MB</strong>
+                    <span>Partner SDK binary size</span>
+                  </div>
+                  <div class="stat-tile">
+                    <strong>3200 Hz</strong>
+                    <span>Rubble whistle frequency</span>
+                  </div>
+                  <div class="stat-tile">
+                    <strong>1 Tap</strong>
+                    <span>Multi-person SOS check-in</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- 3-Column Features Grid -->
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <line x1="8.7" y1="16.5" x2="15.3" y2="7.5"></line>
+                  <line x1="9" y1="18" x2="15" y2="18"></line>
+                </svg>
+              </div>
+              <h3>Zero-Internet Peer Relay</h3>
+              <p>
+                Hop SOS packets device-to-device via QR courier scan, acoustic audio pulse, and local peer sync until any phone reaches signal.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                  <path d="M9 9h6v6H9z"></path>
+                </svg>
+              </div>
+              <h3>Embeddable &lt; 2MB SDK</h3>
+              <p>
+                Integrates into local weather, news, and campus apps with near-zero idle battery usage and automatic multi-app arbitration.
+              </p>
+            </article>
+
+            <article class="card feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l7 4v6c0 5-3.5 8.8-7 10-3.5-1.2-7-5-7-10V6l7-4z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Collective &amp; Anti-Hoax Rescue</h3>
+              <p>
+                One phone reports nearby elderly or children without devices, while verified digital signatures protect official evacuation routes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product & SDK Showcase -->
+      <section id="solutions" class="section" aria-labelledby="solutions-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Solutions &amp; SDK Tiers</span>
+            <h2 id="solutions-heading">Built for Families, Partner Apps, and Command Teams</h2>
+            <p>
+              Loaded dynamically from localStorage—edit plans, pricing labels, or technical specifications anytime in the Command Admin dashboard.
+            </p>
+          </div>
+
+          <div id="products-grid" class="grid-3" aria-live="polite">
+            <div class="state-box">Loading solutions &amp; SDK tiers...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Microblog / Latest Updates -->
+      <section id="updates" class="section" aria-labelledby="updates-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Preparedness &amp; Releases</span>
+            <h2 id="updates-heading">Latest Safety Updates &amp; Field Briefings</h2>
+            <p>
+              Practical offline rescue playbooks and SDK release notes managed directly via the SafeMe microblog console.
+            </p>
+          </div>
+
+          <div id="posts-grid" class="grid-3" aria-live="polite">
+            <div class="state-box">Loading latest safety updates...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof -->
+      <section id="testimonials" class="section" aria-labelledby="social-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Field Perspectives</span>
+            <h2 id="social-heading">Designed Around Real Operational Workflows</h2>
+          </div>
+
+          <div class="demo-disclaimer-pill" role="note">
+            <span aria-hidden="true">ℹ</span>
+            <span>Preview Notice: The testimonials below are demonstration content for preview purposes, not verified customer reviews.</span>
+          </div>
+
+          <div class="grid-3">
+            <article class="card testimonial-card">
+              <blockquote>
+                “During campus blackout drills, students immediately understood how one charged phone could check in an entire dormitory floor and relay a QR packet to security.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="avatar-badge" aria-hidden="true">RM</div>
+                <div>
+                  <strong>Rina Maharani</strong>
+                  <span>Campus Disaster Preparedness Coordinator</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <blockquote>
+                “Remote pit zones lose cellular backhaul first. Having an offline software layer with signed evacuation pushes avoids waiting months for new hardware permits.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="avatar-badge" aria-hidden="true">HW</div>
+                <div>
+                  <strong>Hendra Wijaya</strong>
+                  <span>Mining Operations HSE Manager</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card testimonial-card">
+              <blockquote>
+                “Collective headcount flags and the 3200 Hz acoustic whistle give volunteer SAR squads exact survivor counts before committing boats or ambulances.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="avatar-badge" aria-hidden="true">DP</div>
+                <div>
+                  <strong>Dimas Pratama</strong>
+                  <span>Community Search &amp; Rescue Volunteer</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="./index.html" class="brand-logo" style="color: var(--bg-ivory); margin-bottom: 12px;">
+              <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M20 3L6 8.8V19.2C6 28.4 11.9 35.8 20 38C28.1 35.8 34 28.4 34 19.2V8.8L20 3Z" fill="#8B865C"/>
+                <circle cx="20" cy="23" r="4" fill="#D87355"/>
+              </svg>
+              <span>SafeMe: Offline Rescue</span>
+            </a>
+            <p style="max-width: 40ch; font-size: 0.92rem; margin-bottom: 0;">
+              100% software-only emergency communications for families, partner apps, and SAR/BPBD command teams.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="color: var(--bg-ivory); font-size: 1.05rem; margin-bottom: 12px;">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#solutions">Solutions &amp; SDK</a></li>
+              <li><a href="#updates">Safety Updates</a></li>
+              <li><a href="./admin.html">Command Admin</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="color: var(--bg-ivory); font-size: 1.05rem; margin-bottom: 12px;">Contact</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@safeme-rescue.example">hello@safeme-rescue.example</a></li>
+              <li>Makassar &amp; Jakarta, Indonesia</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 SafeMe Offline Rescue. All rights reserved.</span>
+          <span>Offline-First Demo • Zero Backend Required</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Accessible Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close dialog">✕</button>
+      <span id="modal-badge" class="tag tag-olive" style="margin-bottom: 10px;">Details</span>
+      <h2 id="modal-title" style="font-size: 1.6rem; margin-bottom: 14px; padding-right: 36px;"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Three.js Single CDN Script Tag -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/motion.js" defer></script>
+  <script src="./js/sos-simulator.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
